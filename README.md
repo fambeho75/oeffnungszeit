@@ -61,6 +61,7 @@ Shipped on 19 Oct 2026. Re-check the pages below when seasons change. Weekly hou
 | Systembolaget Nolhaga, Nolhagavägen 1, 549 38 Skövde | Mon–Fri 10:00–19:00, Sat 10:00–15:00, Sun closed | [systembolaget.se](https://www.systembolaget.se/butiker-ombud/butik/vastra-gotalands-lan/skovde/nolhagavagen-1-1617/) store 1617. Same holiday rows as Centrum. The holiday page has no separate times for this store. |
 | Spice 'n Rice, Rådhusgatan 6, Commerce, 541 30 Skövde | Mon–Sat 11:00–21:00, Sun 12:00–20:00 | [spicenrice.se](https://www.spicenrice.se/). Julafton and Juldagen closed. Nyårsafton 10:00–15:00. No other Skövde red days are listed. |
 | Ekens Djurklinik, Grenanders gata 11, 541 35 Skövde | Mon–Fri 08:00–17:00, Sat–Sun closed | [ekensdjurklinik.se](https://ekensdjurklinik.se/kontakt/). Clinic hours, not the 07:30 phone line. No Skövde holiday exceptions are published. |
+| Hööks Skövde, Titanvägen 2, 549 37 Skövde | Mon–Fri 10:00–19:00, Sat 10:00–16:00, Sun 11:00–16:00 | [hooks.se](https://www.hooks.se/stores/skovde) store 601. Julafton, Juldagen, Nyårsafton, Nyårsdagen, Midsommarafton and Midsommardagen closed. Other listed holidays 11:00–16:00, except 1 maj 10:00–16:00. |
 
 Risängen’s page says the centre is closed on public holidays and most eves, and open as usual on Trettondagsafton and Valborg. Those dates are written out in `exceptions` through 6 Jan 2028. Biltema’s Christmas hours from the same page are dated for the 2026 and 2027 seasons (Julafton closed, Juldagen and Annandag jul 09:00–18:00, Nyårsafton 09:00–15:00, Nyårsdagen closed, Trettondedag jul 09:00–18:00).
 
@@ -125,7 +126,7 @@ Older copies stored phone edits in `localStorage` under `hours-pin-v1`. The app 
 - `app.js` — screens and the header theme button
 - `hours.js` — Stockholm open/closed math
 - `places.json` — shared places, weekly hours, exceptions
-- `sw.js` — offline cache (`oeffnungszeit-v12`)
+- `sw.js` — offline cache (`oeffnungszeit-v13`)
 - `manifest.webmanifest` — installable PWA
 - `icon.svg`, `icon-rounded.svg`, `icon-maskable.svg`, `icon-small.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, maskable PNG icons — alarm-clock mark
 - `test/hours.test.js` — open/closed cases, including holidays and DST

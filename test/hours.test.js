@@ -38,11 +38,11 @@ function partsAt(iso, ymd, key, hhmm) {
 
 assert(hours.TZ === "Europe/Stockholm", "timezone constant");
 assert(catalog.timezone === "Europe/Stockholm", "catalog timezone");
-assert(catalog.updated === "2026-10-22", "catalog updated date");
-assert(catalog.places.length === 12, "twelve shipped places");
+assert(catalog.updated === "2026-12-20", "catalog updated date");
+assert(catalog.places.length === 13, "thirteen shipped places");
 assert(
   JSON.stringify(catalog.places.map((place) => place.id)) ===
-    JSON.stringify(["soptippen", "coop-vipan", "stora-coop", "ica-maxi", "lidl", "willys", "biltema", "swedbank", "systembolaget", "systembolaget-nolhaga", "spice-n-rice", "ekens-djurklinik"]),
+    JSON.stringify(["soptippen", "coop-vipan", "stora-coop", "ica-maxi", "lidl", "willys", "biltema", "swedbank", "systembolaget", "systembolaget-nolhaga", "spice-n-rice", "ekens-djurklinik", "hooks"]),
   "place order"
 );
 
@@ -235,6 +235,49 @@ assert(hours.statusAt(ekens, new Date("2026-10-24T08:00:00Z")) === "closed", "ek
 assert(hours.statusAt(ekens, new Date("2026-10-18T08:00:00Z")) === "closed", "ekens Sunday");
 assert(hours.statusAt(ekens, new Date("2026-12-24T07:00:00Z")) === "open", "ekens Julafton follows Thursday hours");
 assert(hours.todayLine(ekens, new Date("2026-12-24T07:00:00Z")) === "08:00–17:00", "ekens Julafton line");
+
+const hooks = byId("hooks");
+assert(hooks.name === "Hööks Skövde", "hooks name");
+assert(hooks.address === "Titanvägen 2, 549 37 Skövde", "hooks address");
+assert(hooks.website === "https://www.hooks.se/stores/skovde", "hooks website");
+assert(hooks.source === "hooks.se", "hooks source");
+assert(hooks.checked === "2026-12-20", "hooks checked date");
+["mon", "tue", "wed", "thu", "fri"].forEach((key) => sameSlots(hooks.hours[key], "10:00", "19:00"));
+sameSlots(hooks.hours.sat, "10:00", "16:00");
+sameSlots(hooks.hours.sun, "11:00", "16:00");
+assert(hours.statusAt(hooks, new Date("2026-12-21T08:59:00Z")) === "closed", "hooks Monday before 10:00");
+assert(hours.statusAt(hooks, new Date("2026-12-21T09:00:00Z")) === "open", "hooks Monday opens 10:00");
+assert(hours.statusAt(hooks, new Date("2026-12-21T17:59:00Z")) === "open", "hooks Monday 18:59");
+assert(hours.statusAt(hooks, new Date("2026-12-21T18:00:00Z")) === "closed", "hooks Monday closes 19:00");
+assert(hours.statusAt(hooks, new Date("2026-12-19T08:59:00Z")) === "closed", "hooks Saturday before 10:00");
+assert(hours.statusAt(hooks, new Date("2026-12-19T09:00:00Z")) === "open", "hooks Saturday 10:00");
+assert(hours.statusAt(hooks, new Date("2026-12-19T14:59:00Z")) === "open", "hooks Saturday 15:59");
+assert(hours.statusAt(hooks, new Date("2026-12-19T15:00:00Z")) === "closed", "hooks Saturday closes 16:00");
+assert(hours.statusAt(hooks, new Date("2026-12-20T09:59:00Z")) === "closed", "hooks Sunday before 11:00");
+assert(hours.statusAt(hooks, new Date("2026-12-20T10:00:00Z")) === "open", "hooks Sunday 11:00");
+assert(hours.statusAt(hooks, new Date("2026-12-20T14:59:00Z")) === "open", "hooks Sunday 15:59");
+assert(hours.statusAt(hooks, new Date("2026-12-20T15:00:00Z")) === "closed", "hooks Sunday closes 16:00");
+assert(hours.statusAt(hooks, new Date("2026-12-24T12:00:00Z")) === "closed", "hooks Julafton");
+assert(hours.statusAt(hooks, new Date("2026-12-25T12:00:00Z")) === "closed", "hooks Juldagen");
+assert(hours.statusAt(hooks, new Date("2026-12-26T09:59:00Z")) === "closed", "hooks Annandag jul before 11:00");
+assert(hours.statusAt(hooks, new Date("2026-12-26T10:00:00Z")) === "open", "hooks Annandag jul 11:00");
+assert(hours.todayLine(hooks, new Date("2026-12-26T10:00:00Z")) === "11:00–16:00", "hooks Annandag jul line");
+assert(hours.statusAt(hooks, new Date("2026-12-31T12:00:00Z")) === "closed", "hooks Nyårsafton");
+assert(hours.statusAt(hooks, new Date("2027-01-01T12:00:00Z")) === "closed", "hooks Nyårsdagen");
+assert(hours.statusAt(hooks, new Date("2027-01-06T09:59:00Z")) === "closed", "hooks Trettondedag jul before 11:00");
+assert(hours.statusAt(hooks, new Date("2027-01-06T10:00:00Z")) === "open", "hooks Trettondedag jul 11:00");
+assert(hours.statusAt(hooks, new Date("2027-05-01T08:00:00Z")) === "open", "hooks 1 maj 10:00");
+assert(hours.todayLine(hooks, new Date("2027-05-01T08:00:00Z")) === "10:00–16:00", "hooks 1 maj line");
+assert(hours.statusAt(hooks, new Date("2027-06-25T12:00:00Z")) === "closed", "hooks Midsommarafton");
+assert(hours.statusAt(hooks, new Date("2027-11-06T09:59:00Z")) === "closed", "hooks Alla helgons dag before 11:00");
+assert(hours.statusAt(hooks, new Date("2027-11-06T10:00:00Z")) === "open", "hooks Alla helgons dag 11:00");
+assert(hours.resolveDay(hooks, new Date("2027-11-06T10:00:00Z")).label === "Alla helgons dag", "hooks holiday label");
+const hooksDates = new Set(hooks.exceptions.map((ex) => ex.date));
+["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-06", "2027-03-26", "2027-03-29", "2027-05-01", "2027-05-06", "2027-06-06", "2027-06-25", "2027-06-26", "2027-11-06", "2027-12-24", "2027-12-25", "2027-12-26", "2027-12-31", "2028-01-01"].forEach((date) => {
+  assert(hooksDates.has(date), `hooks exception ${date}`);
+});
+assert(hooks.exceptions.length === 19, "hooks keeps the published holiday rows");
+assert(!hooksDates.has("2026-12-20"), "hooks does not invent a 20 Dec exception");
 
 const splitDay = {
   hours: {
